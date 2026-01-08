@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Semangat Hari Ini, Bunga ❤️</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&family=Dancing+Script:wght@700&display=swap');
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: linear-gradient(to bottom, #fff5f7, #fce4ec);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow-x: hidden;
+            margin: 0;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            border-radius: 2rem;
+            box-shadow: 0 10px 30px rgba(244, 143, 177, 0.2);
+            padding: 2.5rem;
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+            z-index: 10;
+            position: relative;
+        }
+
+        .cursive {
+            font-family: 'Dancing Script', cursive;
+        }
+
+        .flower-petal {
+            position: absolute;
+            pointer-events: none;
+            z-index: 1;
+            user-select: none;
+            animation: fall linear forwards;
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(-10vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% {
+                transform: translateY(110vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        .heart-icon {
+            color: #ec4899;
+            animation: beat 1.5s ease-in-out infinite;
+        }
+
+        @keyframes beat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        .glow-text {
+            text-shadow: 0 0 10px rgba(236, 72, 153, 0.2);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="glass-card">
+        <div class="mb-6">
+            <span class="text-5xl">🌸</span>
+        </div>
+        
+        <h1 class="cursive text-4xl text-pink-600 mb-6 glow-text">Halo, Bunga...</h1>
+        
+        <div class="space-y-4 text-gray-700 leading-relaxed text-lg">
+            <p class="font-semibold text-pink-500">Selamat pagi, Bunga!</p>
+            
+            <p>Semangat ya sekolahnya hari ini. ✨</p>
+            
+            <p>Jangan nangisin alm bapak terus okeii? Aku tau kok kamu pasti gabakal bisa ga nangis, karena siapa yang pengen ditinggalin bapak?</p>
+            
+            <p>Tapi aku cuma harap hari-hari kamu <span class="italic">always</span> baik-baik saja and berjalan lancar.</p>
+        </div>
+
+        <div class="mt-8 pt-6 border-t border-pink-100">
+            <p class="cursive text-3xl text-pink-600 mb-2">I love you so much</p>
+            <span class="heart-icon inline-block text-2xl">🩷</span>
+        </div>
+    </div>
+
+    <script>
+        const symbols = ['🌸', '🌸', '✨', '💖', '🤍'];
+
+        function createPetal() {
+            const petal = document.createElement('div');
+            petal.classList.add('flower-petal');
+            
+            // Pilih simbol acak
+            petal.innerHTML = symbols[Math.floor(Math.random() * symbols.length)];
+            
+            // Posisi horizontal acak
+            petal.style.left = Math.random() * 100 + 'vw';
+            
+            // Ukuran acak
+            const size = Math.random() * (25 - 15) + 15;
+            petal.style.fontSize = `${size}px`;
+            
+            // Durasi jatuh acak
+            const duration = Math.random() * (7 - 4) + 4;
+            petal.style.animationDuration = `${duration}s`;
+            
+            // Transparansi acak
+            petal.style.opacity = Math.random() * (0.8 - 0.4) + 0.4;
+
+            document.body.appendChild(petal);
+
+            // Hapus elemen setelah selesai animasi
+            setTimeout(() => {
+                petal.remove();
+            }, duration * 1000);
+        }
+
+        // Jalankan animasi secara berkala
+        setInterval(createPetal, 400);
+        
+        // Buat beberapa di awal supaya tidak kosong
+        for(let i = 0; i < 10; i++) {
+            setTimeout(createPetal, i * 200);
+        }
+    </script>
+</body>
+</html>
